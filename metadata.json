@@ -1,0 +1,6 @@
+{
+  "name": "MoR Copilot",
+  "description": "Independent AI-powered options strategy exploration platform with Python quantitative pricing, multi-layer risk guardrails, interactive payoff charts, and execution observability.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

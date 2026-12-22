@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --background: #080d17;
+  --foreground: #f8fafc;
+  --card: #101827;
+  --card-secondary: #172235;
+  --card-foreground: #f8fafc;
+  --muted: #172235;
+  --muted-foreground: #94a3b8;
+  --border: #1e2d45;
+  --input: #283a57;
+  --accent-cyan: #00d4ff;
+  --accent-cyan-hover: #33ddff;
+  --profit: #22c55e;
+  --warn: #f59e0b;
+  --loss: #ef4444;
+  --radius: 0.375rem;
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1 {
+    font-family: "Plus Jakarta Sans", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  h2,
+  h3,
+  h4 {
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: 0;
+  }
+
+  /* Subtle dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080d17;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #24344e;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #33486b;
+  }
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

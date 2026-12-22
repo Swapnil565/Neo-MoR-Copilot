@@ -1,0 +1,50 @@
+{
+  "name": "react-example",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "preflight": "node scripts/preflight.mjs",
+    "dev": "node scripts/start_fastapi.mjs",
+    "build": "vite build",
+    "start": "node scripts/start_fastapi.mjs",
+    "preview": "vite preview",
+    "clean": "rm -rf dist",
+    "lint": "tsc --noEmit",
+    "test": "node scripts/run_pytest.mjs backend/tests -v",
+    "test:unit": "node scripts/run_pytest.mjs backend/tests/test_guardrails.py backend/tests/test_providers.py -v",
+    "test:integration": "node scripts/run_pytest.mjs backend/tests/test_copilot_mocked.py backend/tests/test_persistence_and_evals.py -v",
+    "test:eval": "node scripts/run_pytest.mjs backend/tests/test_persistence_and_evals.py -k eval -v",
+    "test:coverage": "node scripts/run_pytest.mjs backend/tests --cov=app --cov-report=term-missing -v",
+    "test:python": "PYTHONPATH=python python3 -m unittest test_options_engine -v",
+    "test:python:coverage": "python3 python/run_with_coverage.py",
+    "test:all": "npm run test:python:coverage && npm run test:coverage"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@tanstack/react-query": "^5.108.9",
+    "@vitejs/plugin-react": "^6.1.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "dotenv": "^17.2.3",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "recharts": "^3.11.3",
+    "tailwind-merge": "^3.7.3",
+    "vite": "^8.3.0",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  }
+}
